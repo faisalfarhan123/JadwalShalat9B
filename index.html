@@ -1,0 +1,1015 @@
+<!-- <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Sholat - BQ Islamic Boarding School</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+          <nav>
+            <a href="#" class="logo">
+                <img src="image/Makna-dan-filosofi-logo-bina-qurani-islamic-boarding-school10-1024x683.png" alt="BQ Islamic Boarding School Logo" class="navbar-logo">
+                
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="top-info">
+                <div class="location-display">
+                    <h1 id="lokasi">Memuat lokasi...</h1>
+                    <p id="tanggal-hari-ini">Memuat tanggal...</p>
+                </div>
+                <div class="clock-display">
+                    <p id="live-clock">--:--:--</p>
+                </div>
+            </div>
+
+            <div id="next-prayer-info" class="next-prayer-info">
+                <h2>Waktu Sholat Berikutnya</h2>
+                <p>
+                    <span id="next-prayer-name">---</span> dalam 
+                    <span id="countdown-timer">--:--:--</span>
+                </p>
+            </div>
+
+            <div class="jadwal-cards">
+                <div class="card" data-prayer="Subuh">
+                    <h2>Subuh</h2>
+                    <p id="subuh">--:--</p>
+                </div>
+                <div class="card" data-prayer="Dzuhur">
+                    <h2>Dzuhur</h2>
+                    <p id="dzuhur">--:--</p>
+                </div>
+                <div class="card" data-prayer="Ashar">
+                    <h2>Ashar</h2>
+                    <p id="ashar">--:--</p>
+                </div>
+                <div class="card" data-prayer="Maghrib">
+                    <h2>Maghrib</h2>
+                    <p id="maghrib">--:--</p>
+                </div>
+                <div class="card" data-prayer="Isya">
+                    <h2>Isya</h2>
+                    <p id="isya">--:--</p>
+                </div>
+            </div>
+
+            <div class="location-feature"> 
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Cari nama kota...">
+                    <button id="search-button">Cari</button>
+                </div>
+                <button id="detect-location-button">Gunakan Lokasi Saat Ini</button>
+            </div>
+            <div id="search-results" class="search-results"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 - M.faisal farhan.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html> -->
+
+
+ <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BQ Islamic Boarding School - Waktu Sholat Seluruh Indonesia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a5e1a 0%, #0d8b0d 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 95%;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 25px 30px;
+            text-align: center;
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            justify-content: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0;
+        }
+        
+        .logo-icon {
+            font-size: 36px;
+            margin-right: 15px;
+            color: #FFD700;
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .location-info {
+            text-align: right;
+            flex: 1;
+        }
+        
+        .location {
+            font-size: 20px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .date {
+            font-size: 16px;
+            opacity: 0.8;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 0;
+        }
+        
+        .time-section {
+            flex: 1;
+            min-width: 350px;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.15);
+        }
+        
+        .time-display {
+            text-align: center;
+            padding: 20px 0;
+        }
+        
+        .current-time {
+            font-size: 58px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            color: #FFD700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+        
+        .hijri-date {
+            margin-top: 15px;
+            font-size: 18px;
+            color: #FFD700;
+            font-weight: 500;
+        }
+        
+        .next-prayer {
+            background: rgba(255, 215, 0, 0.25);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            margin-top: 20px;
+        }
+        
+        .next-prayer-title {
+            font-size: 18px;
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+        
+        .next-prayer-name {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #FFD700;
+        }
+        
+        .countdown {
+            font-size: 32px;
+            font-weight: 700;
+            color: #FFD700;
+            letter-spacing: 2px;
+        }
+        
+        .prayer-section {
+            flex: 1.5;
+            min-width: 500px;
+            padding: 25px;
+        }
+        
+        .prayer-times {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .control-btn {
+            padding: 14px 25px;
+            border-radius: 12px;
+            border: none;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-weight: 500;
+        }
+        
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+        
+        .control-btn.active {
+            background: rgba(255, 215, 0, 0.35);
+            border: 1px solid rgba(255, 215, 0, 0.6);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+        }
+        
+        .prayer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            flex: 1;
+        }
+        
+        .prayer-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 120px;
+        }
+        
+        .prayer-item.active {
+            background: rgba(255, 215, 0, 0.35);
+            border: 1px solid rgba(255, 215, 0, 0.6);
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+        }
+        
+        .prayer-name {
+            font-size: 18px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+            font-weight: 600;
+        }
+        
+        .prayer-time {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .search-section {
+            padding: 0 25px 25px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .search-container {
+            position: relative;
+            flex: 1;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            border-radius: 50px;
+            border: none;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-size: 16px;
+            outline: none;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .search-input:focus {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 18px;
+        }
+        
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            margin-top: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 100;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            display: none;
+        }
+        
+        .search-result-item {
+            padding: 15px 20px;
+            color: #333;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            transition: background 0.2s;
+            font-size: 16px;
+        }
+        
+        .search-result-item:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .location-btn {
+            padding: 16px 25px;
+            border-radius: 50px;
+            border: none;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+        
+        .location-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            opacity: 0.7;
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .province-filter {
+            padding: 0 25px 15px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .province-select {
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: none;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-size: 14px;
+            outline: none;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            min-width: 200px;
+        }
+        
+        .province-select option {
+            background: #1a5e1a;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .location-info {
+                text-align: center;
+                margin-top: 15px;
+            }
+            
+            .prayer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .search-section {
+                flex-direction: column;
+            }
+            
+            .location-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .province-filter {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .province-select {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .prayer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .current-time {
+                font-size: 42px;
+            }
+            
+            .countdown {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-mosque logo-icon"></i>
+                    <div class="logo-text">BQ Islamic Boarding School</div>
+                </div>
+            </div>
+            <div class="location-info">
+                <div class="location" id="current-location">KAB. BOGOR</div>
+                <div class="date" id="current-date">Jumat, 24 Oktober 2025</div>
+            </div>
+        </div>
+        
+        <div class="province-filter">
+            <select class="province-select" id="province-select">
+                <option value="">Semua Provinsi</option>
+            </select>
+            <div style="color: rgba(255,255,255,0.7); font-size: 14px;">
+                Total Kota: <span id="city-count">0</span>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="time-section">
+                <div class="time-display">
+                    <div class="current-time" id="current-time">14:22:56</div>
+                    <div class="hijri-date" id="hijri-date">23 Rabiul Awal 1447 H</div>
+                </div>
+                
+                <div class="next-prayer">
+                    <div class="next-prayer-title">Waktu Sholat Berikutnya</div>
+                    <div class="next-prayer-name" id="next-prayer-name">Ashar</div>
+                    <div class="countdown" id="countdown">00:28:02</div>
+                </div>
+            </div>
+            
+            <div class="prayer-section">
+                <marquee behavior="scroll" direction="left" scrollamount="5"> selamat datang di website waktu shalat 
+                    </marquee>
+                <div class="prayer-times">
+                    <div class="controls">
+                        <button class="control-btn active" id="btn-today">Hari Ini</button>
+                        <button class="control-btn" id="btn-manual">Atur Manual</button>
+                    </div>
+                    
+                    <div class="prayer-grid">
+                        <div class="prayer-item">
+                            <div class="prayer-name">Subuh</div>
+                            <div class="prayer-time" id="subuh-time">04:11</div>
+                        </div>
+                        <div class="prayer-item">
+                            <div class="prayer-name">Dzuhur</div>
+                            <div class="prayer-time" id="dzuhur-time">11:40</div>
+                        </div>
+                        <div class="prayer-item active">
+                            <div class="prayer-name">Ashar</div>
+                            <div class="prayer-time" id="ashar-time">14:51</div>
+                        </div>
+                        <div class="prayer-item">
+                            <div class="prayer-name">Maghrib</div>
+                            <div class="prayer-time" id="maghrib-time">17:49</div>
+                        </div>
+                        <div class="prayer-item">
+                            <div class="prayer-name">Isya</div>
+                            <div class="prayer-time" id="isya-time">18:59</div>
+                        </div>
+                        <div class="prayer-item">
+                            <div class="prayer-name">Terbit</div>
+                            <div class="prayer-time" id="sunrise-time">05:45</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="search-section">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" id="city-search" placeholder="Cari nama kota/kabupaten...">
+                <div class="search-results" id="search-results"></div>
+            </div>
+            <button class="location-btn">
+                <i class="fas fa-location-arrow"></i>
+                <span id="use-current-location">Lokasi Saat Ini</span>
+            </button>
+        </div>
+        
+        <div class="footer">
+            <div>© 2025 - BQ Islamic Boarding School | By faisal farhan</div>
+        </div>
+    </div>
+
+    <script>
+        // Data waktu sholat untuk seluruh kota di Indonesia (contoh representatif)
+        const cityPrayerTimes = {
+            // Aceh
+            "Banda Aceh": { subuh: "04:50", dzuhur: "12:15", ashar: "15:25", maghrib: "18:15", isya: "19:25", sunrise: "06:24", province: "Aceh" },
+            "Sabang": { subuh: "04:52", dzuhur: "12:17", ashar: "15:27", maghrib: "18:17", isya: "19:27", sunrise: "06:26", province: "Aceh" },
+            "Lhokseumawe": { subuh: "04:48", dzuhur: "12:13", ashar: "15:23", maghrib: "18:13", isya: "19:23", sunrise: "06:22", province: "Aceh" },
+            
+            // Sumatera Utara
+            "Medan": { subuh: "04:50", dzuhur: "12:15", ashar: "15:25", maghrib: "18:15", isya: "19:25", sunrise: "06:24", province: "Sumatera Utara" },
+            "Binjai": { subuh: "04:49", dzuhur: "12:14", ashar: "15:24", maghrib: "18:14", isya: "19:24", sunrise: "06:23", province: "Sumatera Utara" },
+            "Pematang Siantar": { subuh: "04:48", dzuhur: "12:13", ashar: "15:23", maghrib: "18:13", isya: "19:23", sunrise: "06:22", province: "Sumatera Utara" },
+            
+            // Sumatera Barat
+            "Padang": { subuh: "04:45", dzuhur: "12:10", ashar: "15:20", maghrib: "18:10", isya: "19:20", sunrise: "06:19", province: "Sumatera Barat" },
+            "Bukittinggi": { subuh: "04:44", dzuhur: "12:09", ashar: "15:19", maghrib: "18:09", isya: "19:19", sunrise: "06:18", province: "Sumatera Barat" },
+            "Payakumbuh": { subuh: "04:43", dzuhur: "12:08", ashar: "15:18", maghrib: "18:08", isya: "19:18", sunrise: "06:17", province: "Sumatera Barat" },
+            
+            // Riau
+            "Pekanbaru": { subuh: "04:40", dzuhur: "12:05", ashar: "15:15", maghrib: "18:05", isya: "19:15", sunrise: "06:14", province: "Riau" },
+            "Dumai": { subuh: "04:42", dzuhur: "12:07", ashar: "15:17", maghrib: "18:07", isya: "19:17", sunrise: "06:16", province: "Riau" },
+            
+            // Jambi
+            "Jambi": { subuh: "04:35", dzuhur: "12:00", ashar: "15:10", maghrib: "18:00", isya: "19:10", sunrise: "06:09", province: "Jambi" },
+            
+            // Sumatera Selatan
+            "Palembang": { subuh: "04:25", dzuhur: "11:50", ashar: "15:05", maghrib: "17:55", isya: "19:05", sunrise: "05:59", province: "Sumatera Selatan" },
+            
+            // Bengkulu
+            "Bengkulu": { subuh: "04:30", dzuhur: "11:55", ashar: "15:10", maghrib: "18:00", isya: "19:10", sunrise: "06:04", province: "Bengkulu" },
+            
+            // Lampung
+            "Bandar Lampung": { subuh: "04:20", dzuhur: "11:45", ashar: "15:00", maghrib: "17:50", isya: "19:00", sunrise: "05:54", province: "Lampung" },
+            
+            // Banten
+            "Serang": { subuh: "04:15", dzuhur: "11:42", ashar: "14:57", maghrib: "17:47", isya: "18:57", sunrise: "05:49", province: "Banten" },
+            "Tangerang": { subuh: "04:14", dzuhur: "11:41", ashar: "14:56", maghrib: "17:46", isya: "18:56", sunrise: "05:48", province: "Banten" },
+            
+            // DKI Jakarta
+            "Jakarta Pusat": { subuh: "04:15", dzuhur: "11:45", ashar: "15:00", maghrib: "17:52", isya: "19:02", sunrise: "05:49", province: "DKI Jakarta" },
+            "Jakarta Selatan": { subuh: "04:16", dzuhur: "11:46", ashar: "15:01", maghrib: "17:53", isya: "19:03", sunrise: "05:50", province: "DKI Jakarta" },
+            "Jakarta Barat": { subuh: "04:14", dzuhur: "11:44", ashar: "14:59", maghrib: "17:51", isya: "19:01", sunrise: "05:48", province: "DKI Jakarta" },
+            "Jakarta Timur": { subuh: "04:15", dzuhur: "11:45", ashar: "15:00", maghrib: "17:52", isya: "19:02", sunrise: "05:49", province: "DKI Jakarta" },
+            "Jakarta Utara": { subuh: "04:13", dzuhur: "11:43", ashar: "14:58", maghrib: "17:50", isya: "19:00", sunrise: "05:47", province: "DKI Jakarta" },
+            
+            // Jawa Barat
+            "Bandung": { subuh: "04:20", dzuhur: "11:48", ashar: "15:05", maghrib: "17:55", isya: "19:05", sunrise: "05:54", province: "Jawa Barat" },
+            "Bogor": { subuh: "04:11", dzuhur: "11:40", ashar: "14:51", maghrib: "17:49", isya: "18:59", sunrise: "05:45", province: "Jawa Barat" },
+            "Bekasi": { subuh: "04:12", dzuhur: "11:41", ashar: "14:52", maghrib: "17:50", isya: "19:00", sunrise: "05:46", province: "Jawa Barat" },
+            "Depok": { subuh: "04:13", dzuhur: "11:42", ashar: "14:53", maghrib: "17:51", isya: "19:01", sunrise: "05:47", province: "Jawa Barat" },
+            "Cimahi": { subuh: "04:19", dzuhur: "11:47", ashar: "15:04", maghrib: "17:54", isya: "19:04", sunrise: "05:53", province: "Jawa Barat" },
+            "Tasikmalaya": { subuh: "04:18", dzuhur: "11:46", ashar: "15:03", maghrib: "17:53", isya: "19:03", sunrise: "05:52", province: "Jawa Barat" },
+            "Cirebon": { subuh: "04:10", dzuhur: "11:40", ashar: "14:50", maghrib: "17:48", isya: "18:58", sunrise: "05:44", province: "Jawa Barat" },
+            "Sukabumi": { subuh: "04:16", dzuhur: "11:45", ashar: "15:02", maghrib: "17:52", isya: "19:02", sunrise: "05:50", province: "Jawa Barat" },
+            
+            // Jawa Tengah
+            "Semarang": { subuh: "04:12", dzuhur: "11:42", ashar: "15:00", maghrib: "17:50", isya: "19:00", sunrise: "05:46", province: "Jawa Tengah" },
+            "Surakarta": { subuh: "04:10", dzuhur: "11:40", ashar: "14:58", maghrib: "17:48", isya: "18:58", sunrise: "05:44", province: "Jawa Tengah" },
+            "Tegal": { subuh: "04:08", dzuhur: "11:38", ashar: "14:56", maghrib: "17:46", isya: "18:56", sunrise: "05:42", province: "Jawa Tengah" },
+            "Pekalongan": { subuh: "04:09", dzuhur: "11:39", ashar: "14:57", maghrib: "17:47", isya: "18:57", sunrise: "05:43", province: "Jawa Tengah" },
+            "Magelang": { subuh: "04:11", dzuhur: "11:41", ashar: "14:59", maghrib: "17:49", isya: "18:59", sunrise: "05:45", province: "Jawa Tengah" },
+            
+            // DI Yogyakarta
+            "Yogyakarta": { subuh: "04:10", dzuhur: "11:38", ashar: "14:58", maghrib: "17:48", isya: "18:58", sunrise: "05:44", province: "DI Yogyakarta" },
+            
+            // Jawa Timur
+            "Surabaya": { subuh: "04:05", dzuhur: "11:35", ashar: "14:55", maghrib: "17:45", isya: "18:55", sunrise: "05:39", province: "Jawa Timur" },
+            "Malang": { subuh: "04:08", dzuhur: "11:36", ashar: "14:56", maghrib: "17:46", isya: "18:56", sunrise: "05:42", province: "Jawa Timur" },
+            "Kediri": { subuh: "04:07", dzuhur: "11:37", ashar: "14:57", maghrib: "17:47", isya: "18:57", sunrise: "05:41", province: "Jawa Timur" },
+            "Madiun": { subuh: "04:09", dzuhur: "11:39", ashar: "14:59", maghrib: "17:49", isya: "18:59", sunrise: "05:43", province: "Jawa Timur" },
+            "Jember": { subuh: "04:06", dzuhur: "11:36", ashar: "14:56", maghrib: "17:46", isya: "18:56", sunrise: "05:40", province: "Jawa Timur" },
+            "Banyuwangi": { subuh: "04:04", dzuhur: "11:34", ashar: "14:54", maghrib: "17:44", isya: "18:54", sunrise: "05:38", province: "Jawa Timur" },
+            
+            // Bali
+            "Denpasar": { subuh: "04:55", dzuhur: "12:20", ashar: "15:30", maghrib: "18:20", isya: "19:30", sunrise: "06:29", province: "Bali" },
+            "Badung": { subuh: "04:56", dzuhur: "12:21", ashar: "15:31", maghrib: "18:21", isya: "19:31", sunrise: "06:30", province: "Bali" },
+            
+            // Nusa Tenggara Barat
+            "Mataram": { subuh: "04:58", dzuhur: "12:23", ashar: "15:33", maghrib: "18:23", isya: "19:33", sunrise: "06:32", province: "Nusa Tenggara Barat" },
+            
+            // Nusa Tenggara Timur
+            "Kupang": { subuh: "04:30", dzuhur: "11:55", ashar: "15:10", maghrib: "18:05", isya: "19:15", sunrise: "06:04", province: "Nusa Tenggara Timur" },
+            
+            // Kalimantan Barat
+            "Pontianak": { subuh: "04:20", dzuhur: "11:45", ashar: "15:00", maghrib: "17:50", isya: "19:00", sunrise: "05:54", province: "Kalimantan Barat" },
+            
+            // Kalimantan Tengah
+            "Palangkaraya": { subuh: "04:25", dzuhur: "11:50", ashar: "15:05", maghrib: "17:55", isya: "19:05", sunrise: "05:59", province: "Kalimantan Tengah" },
+            
+            // Kalimantan Selatan
+            "Banjarmasin": { subuh: "04:35", dzuhur: "12:00", ashar: "15:10", maghrib: "18:05", isya: "19:15", sunrise: "06:09", province: "Kalimantan Selatan" },
+            
+            // Kalimantan Timur
+            "Samarinda": { subuh: "04:40", dzuhur: "12:05", ashar: "15:15", maghrib: "18:10", isya: "19:20", sunrise: "06:14", province: "Kalimantan Timur" },
+            "Balikpapan": { subuh: "04:38", dzuhur: "12:03", ashar: "15:13", maghrib: "18:08", isya: "19:18", sunrise: "06:12", province: "Kalimantan Timur" },
+            
+            // Kalimantan Utara
+            "Tarakan": { subuh: "04:45", dzuhur: "12:10", ashar: "15:20", maghrib: "18:15", isya: "19:25", sunrise: "06:19", province: "Kalimantan Utara" },
+            
+            // Sulawesi Utara
+            "Manado": { subuh: "04:25", dzuhur: "11:50", ashar: "15:05", maghrib: "17:55", isya: "19:05", sunrise: "05:59", province: "Sulawesi Utara" },
+            
+            // Sulawesi Tengah
+            "Palu": { subuh: "04:30", dzuhur: "11:55", ashar: "15:10", maghrib: "18:00", isya: "19:10", sunrise: "06:04", province: "Sulawesi Tengah" },
+            
+            // Sulawesi Selatan
+            "Makassar": { subuh: "04:30", dzuhur: "11:55", ashar: "15:10", maghrib: "17:58", isya: "19:08", sunrise: "06:04", province: "Sulawesi Selatan" },
+            
+            // Sulawesi Tenggara
+            "Kendari": { subuh: "04:20", dzuhur: "11:45", ashar: "15:00", maghrib: "17:50", isya: "19:00", sunrise: "05:54", province: "Sulawesi Tenggara" },
+            
+            // Gorontalo
+            "Gorontalo": { subuh: "04:35", dzuhur: "12:00", ashar: "15:10", maghrib: "18:05", isya: "19:15", sunrise: "06:09", province: "Gorontalo" },
+            
+            // Maluku
+            "Ambon": { subuh: "05:00", dzuhur: "12:25", ashar: "15:35", maghrib: "18:25", isya: "19:35", sunrise: "06:34", province: "Maluku" },
+            
+            // Maluku Utara
+            "Ternate": { subuh: "05:05", dzuhur: "12:30", ashar: "15:40", maghrib: "18:30", isya: "19:40", sunrise: "06:39", province: "Maluku Utara" },
+            
+            // Papua Barat
+            "Manokwari": { subuh: "04:50", dzuhur: "12:15", ashar: "15:25", maghrib: "18:15", isya: "19:25", sunrise: "06:24", province: "Papua Barat" },
+            
+            // Papua
+            "Jayapura": { subuh: "04:15", dzuhur: "11:40", ashar: "14:50", maghrib: "17:40", isya: "18:50", sunrise: "05:49", province: "Papua" }
+        };
+
+        // Variabel global
+        let currentCity = "Bogor";
+        let prayerTimes = cityPrayerTimes[currentCity];
+        let filteredCities = Object.keys(cityPrayerTimes);
+
+        // Update waktu secara real-time
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            document.getElementById('current-time').textContent = timeString;
+            
+            // Update tanggal
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateString = now.toLocaleDateString('id-ID', options);
+            document.getElementById('current-date').textContent = dateString;
+        }
+
+        // Konversi waktu string ke detik
+        function timeToSeconds(timeStr) {
+            const [hours, minutes] = timeStr.split(':').map(Number);
+            return hours * 3600 + minutes * 60;
+        }
+
+        // Hitung mundur waktu sholat berikutnya
+        function updateCountdown() {
+            const now = new Date();
+            const currentTime = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+            
+            // Dapatkan waktu sholat hari ini
+            const times = prayerTimes;
+            const prayerTimesInSeconds = {
+                subuh: timeToSeconds(times.subuh),
+                dzuhur: timeToSeconds(times.dzuhur),
+                ashar: timeToSeconds(times.ashar),
+                maghrib: timeToSeconds(times.maghrib),
+                isya: timeToSeconds(times.isya)
+            };
+            
+            // Cari sholat berikutnya
+            let nextPrayer = null;
+            let nextPrayerTime = null;
+            
+            for (const [prayer, time] of Object.entries(prayerTimesInSeconds)) {
+                if (time > currentTime) {
+                    nextPrayer = prayer;
+                    nextPrayerTime = time;
+                    break;
+                }
+            }
+            
+            // Jika tidak ada sholat berikutnya hari ini, gunakan subuh besok
+            if (!nextPrayer) {
+                nextPrayer = "subuh";
+                nextPrayerTime = timeToSeconds(prayerTimes.subuh) + 24 * 3600; // Tambah 24 jam
+            }
+            
+            // Hitung selisih waktu
+            const diff = nextPrayerTime - currentTime;
+            
+            if (diff > 0) {
+                const hours = Math.floor(diff / 3600);
+                const minutes = Math.floor((diff % 3600) / 60);
+                const seconds = diff % 60;
+                
+                const countdownString = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                document.getElementById('countdown').textContent = countdownString;
+                
+                // Update nama sholat berikutnya
+                const prayerNames = {
+                    subuh: "Subuh",
+                    dzuhur: "Dzuhur",
+                    ashar: "Ashar",
+                    maghrib: "Maghrib",
+                    isya: "Isya"
+                };
+                
+                document.getElementById('next-prayer-name').textContent = prayerNames[nextPrayer];
+                
+                // Update sholat aktif
+                updateActivePrayer();
+            } else {
+                document.getElementById('countdown').textContent = "00:00:00";
+            }
+        }
+        
+        // Update sholat yang sedang aktif
+        function updateActivePrayer() {
+            const now = new Date();
+            const currentTime = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+            
+            const times = prayerTimes;
+            const prayerTimesInSeconds = {
+                subuh: timeToSeconds(times.subuh),
+                dzuhur: timeToSeconds(times.dzuhur),
+                ashar: timeToSeconds(times.ashar),
+                maghrib: timeToSeconds(times.maghrib),
+                isya: timeToSeconds(times.isya)
+            };
+            
+            // Reset semua item
+            document.querySelectorAll('.prayer-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Tentukan sholat aktif
+            let activePrayer = null;
+            
+            if (currentTime >= prayerTimesInSeconds.subuh && currentTime < prayerTimesInSeconds.dzuhur) {
+                activePrayer = "subuh";
+            } else if (currentTime >= prayerTimesInSeconds.dzuhur && currentTime < prayerTimesInSeconds.ashar) {
+                activePrayer = "dzuhur";
+            } else if (currentTime >= prayerTimesInSeconds.ashar && currentTime < prayerTimesInSeconds.maghrib) {
+                activePrayer = "ashar";
+            } else if (currentTime >= prayerTimesInSeconds.maghrib && currentTime < prayerTimesInSeconds.isya) {
+                activePrayer = "maghrib";
+            } else if (currentTime >= prayerTimesInSeconds.isya || currentTime < prayerTimesInSeconds.subuh) {
+                activePrayer = "isya";
+            }
+            
+            // Terapkan kelas aktif
+            if (activePrayer) {
+                document.getElementById(`${activePrayer}-time`).closest('.prayer-item').classList.add('active');
+            }
+        }
+        
+        // Tampilkan waktu sholat untuk kota tertentu
+        function displayPrayerTimesForCity(city) {
+            if (!cityPrayerTimes[city]) return;
+            
+            currentCity = city;
+            prayerTimes = cityPrayerTimes[currentCity];
+            
+            // Update lokasi
+            document.getElementById('current-location').textContent = city.toUpperCase();
+            
+            // Update waktu sholat
+            document.getElementById('subuh-time').textContent = prayerTimes.subuh;
+            document.getElementById('dzuhur-time').textContent = prayerTimes.dzuhur;
+            document.getElementById('ashar-time').textContent = prayerTimes.ashar;
+            document.getElementById('maghrib-time').textContent = prayerTimes.maghrib;
+            document.getElementById('isya-time').textContent = prayerTimes.isya;
+            document.getElementById('sunrise-time').textContent = prayerTimes.sunrise;
+            
+            // Update sholat aktif
+            updateActivePrayer();
+            
+            // Perbarui countdown
+            updateCountdown();
+        }
+        
+        // Setup filter provinsi
+        function setupProvinceFilter() {
+            const provinceSelect = document.getElementById('province-select');
+            const provinces = new Set();
+            
+            // Kumpulkan semua provinsi
+            Object.values(cityPrayerTimes).forEach(city => {
+                provinces.add(city.province);
+            });
+            
+            // Urutkan provinsi dan tambahkan ke select
+            Array.from(provinces).sort().forEach(province => {
+                const option = document.createElement('option');
+                option.value = province;
+                option.textContent = province;
+                provinceSelect.appendChild(option);
+            });
+            
+            // Event listener untuk filter provinsi
+            provinceSelect.addEventListener('change', function() {
+                const selectedProvince = this.value;
+                
+                if (selectedProvince === "") {
+                    filteredCities = Object.keys(cityPrayerTimes);
+                } else {
+                    filteredCities = Object.keys(cityPrayerTimes).filter(city => 
+                        cityPrayerTimes[city].province === selectedProvince
+                    );
+                }
+                
+                // Update jumlah kota
+                document.getElementById('city-count').textContent = filteredCities.length;
+            });
+            
+            // Update jumlah kota awal
+            document.getElementById('city-count').textContent = filteredCities.length;
+        }
+        
+        // Fungsi pencarian kota
+        function setupCitySearch() {
+            const searchInput = document.getElementById('city-search');
+            const searchResults = document.getElementById('search-results');
+            
+            searchInput.addEventListener('input', function() {
+                const query = this.value.toLowerCase().trim();
+                searchResults.innerHTML = '';
+                
+                if (query.length < 2) {
+                    searchResults.style.display = 'none';
+                    return;
+                }
+                
+                // Filter kota berdasarkan query dan provinsi yang dipilih
+                const searchFilteredCities = filteredCities.filter(city => 
+                    city.toLowerCase().includes(query)
+                );
+                
+                if (searchFilteredCities.length === 0) {
+                    searchResults.innerHTML = '<div class="search-result-item">Kota tidak ditemukan</div>';
+                } else {
+                    searchFilteredCities.forEach(city => {
+                        const item = document.createElement('div');
+                        item.className = 'search-result-item';
+                        item.textContent = `${city} (${cityPrayerTimes[city].province})`;
+                        item.addEventListener('click', () => {
+                            searchInput.value = city;
+                            searchResults.style.display = 'none';
+                            displayPrayerTimesForCity(city);
+                        });
+                        searchResults.appendChild(item);
+                    });
+                }
+                
+                searchResults.style.display = 'block';
+            });
+            
+            // Sembunyikan hasil pencarian ketika klik di luar
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                    searchResults.style.display = 'none';
+                }
+            });
+        }
+        
+        // Fungsi untuk menggunakan lokasi saat ini
+        function setupCurrentLocation() {
+            document.getElementById('use-current-location').addEventListener('click', function() {
+                // Dalam implementasi nyata, ini akan menggunakan geolocation API
+                // Untuk demo, kita akan menggunakan Bogor sebagai lokasi default
+                displayPrayerTimesForCity("Bogor");
+                document.getElementById('city-search').value = '';
+                document.getElementById('province-select').value = "";
+                filteredCities = Object.keys(cityPrayerTimes);
+                document.getElementById('city-count').textContent = filteredCities.length;
+            });
+        }
+        
+        // Fungsi untuk mengatur waktu sholat manual
+        function setupManualTimeInput() {
+            const times = prayerTimes;
+            
+            // Tampilkan prompt untuk setiap waktu sholat
+            for (const prayer in times) {
+                if (prayer !== 'province') {
+                    const newTime = prompt(`Masukkan waktu ${prayer} (format HH:MM):`, times[prayer]);
+                    if (newTime && /^([0-1]?[0-9]|2[0-3]):[0-5][0-9]$/.test(newTime)) {
+                        prayerTimes[prayer] = newTime;
+                    }
+                }
+            }
+            
+            // Perbarui tampilan
+            displayPrayerTimesForCity(currentCity);
+        }
+        
+        // Inisialisasi
+        function init() {
+            updateTime();
+            updateCountdown();
+            updateActivePrayer();
+            setupProvinceFilter();
+            setupCitySearch();
+            setupCurrentLocation();
+            
+            // Update setiap detik
+            setInterval(updateTime, 1000);
+            setInterval(updateCountdown, 1000);
+            
+            // Event listeners untuk tombol
+            document.getElementById('btn-today').addEventListener('click', () => {
+                displayPrayerTimesForCity(currentCity);
+            });
+            
+            document.getElementById('btn-manual').addEventListener('click', () => {
+                setupManualTimeInput();
+            });
+        }
+        
+        // Jalankan inisialisasi
+        init();
+    </script>
+</body>
+</html>
+
+
+  
